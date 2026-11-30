@@ -42,22 +42,37 @@ export interface ProjectResult {
   label: string;
 }
 
+export interface ProjectContact {
+  phone: string;
+  email: string;
+  hours: string;
+}
+
 export interface ProjectItem {
   id: string;
   title: string;
+  projectTitle: string;
+  brandTagline: string;
   slug: string;
   category: "UI/UX" | "Software" | "Marketing";
+  categoryLabel: string;
   industry: string;
   client: string;
+  location: string;
+  contact: ProjectContact;
+  status: string;
+  builtBy: string;
   year: string;
   image: string;
   shortDesc: string;
   challenge: string;
   solution: string;
+  servicesProvided: string[];
   results: ProjectResult[];
   tags: string[];
   span?: string;
-  liveUrl?: string;
+  liveUrl: string;
+  featured: boolean;
 }
 
 export const servicesData: ServiceItem[] = [
@@ -1034,160 +1049,111 @@ export const servicesData: ServiceItem[] = [
 
 export const portfolioProjects: ProjectItem[] = [
   {
-    id: "1",
-    title: "Aura Fine Dining",
-    slug: "aura-fine-dining",
-    category: "UI/UX",
-    industry: "Luxury Hospitality",
-    client: "Aura Culinary Group (London & Dubai)",
-    year: "2025",
-    image:
-      "https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c?q=80&w=2070&auto=format&fit=crop",
-    shortDesc:
-      "An ethereal, ultra-luxury digital ordering and table reservation experience with 3D table selection.",
-    challenge:
-      "Aura Fine Dining was suffering from a disjointed phone-based reservation system and high no-show rates. Their digital presence felt dated compared to their Michelin-starred physical dining atmosphere.",
-    solution:
-      "We conceived and engineered an immersive digital platform featuring an interactive 3D table selection experience, synchronized tasting menu previews, and an automated SMS concierge system.",
-    results: [
-      { metric: "+280%", label: "Online Direct Reservations" },
-      { metric: "-72%", label: "No-Show Rate Reduction" },
-      { metric: "$1.4M", label: "Tasting Menu Upsells" },
-      { metric: "4.9/5", label: "Guest Satisfaction Score" },
-    ],
-    tags: ["Next.js", "Tailwind CSS", "Figma", "Three.js", "Stripe"],
-    span: "md:col-span-2 md:row-span-2",
-    liveUrl: "https://example.com/aura",
-  },
-  {
-    id: "2",
-    title: "Elevate Heights",
-    slug: "elevate-heights",
+    id: "SF-CLIENT-001",
+    title: "Daily Fly Travel & Tours",
+    projectTitle: "Custom Travel Agency Portal & 24/7 Live File Status Tracker",
+    brandTagline: "Explore the world with us",
+    slug: "daily-fly-travel-tours",
     category: "Software",
-    industry: "Commercial Real Estate",
-    client: "Elevate Property Capital",
-    year: "2025",
+    categoryLabel: "Web Application &  Managements software",
+    industry: "Travel, Visa & Hajj/Umrah",
+    client: "Daily Fly Travel & Tours",
+    location:
+      "Feni Center, 5th floor, Lift (4), Post Office Road, Feni, Bangladesh, 3900",
+    contact: {
+      phone: "01355-289399",
+      email: "dailyflytraveltours@gmail.com",
+      hours: "Saturday – Thursday: 9:30 AM – 8:00 PM",
+    },
+    status: "Delivered & Live",
+    builtBy: "Softilo",
+    year: "2026",
     image:
-      "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=2070&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?q=80&w=2074&auto=format&fit=crop",
     shortDesc:
-      "Enterprise asset management ERP and investor portal with real-time portfolio analytics.",
+      "Designed and developed a modern travel, visa, and tour booking platform featuring an instant service desk, 24/7 live application status tracking (e.g., SV-820383), free eligibility check, and structured service verticals.",
     challenge:
-      "Managing 40+ high-value skyscraper properties across three continents involved hundreds of uncoordinated spreadsheets, manual quarterly distributions, and delayed investor reporting.",
+      "Applicants and travelers needed a transparent, real-time way to check their visa and file processing status (such as tracking ID SV-820383) without repeated phone calls, alongside a structured portal for holiday tours, Hajj & Umrah packages, student visas, and work permits.",
     solution:
-      "Softilo developed a unified multi-tenant property management platform with real-time occupancy telemetry, automated investor dividend calculations, and secure document vault integration.",
-    results: [
-      { metric: "$380M", label: "Assets Under Management Tracked" },
-      { metric: "92%", label: "Faster Quarterly Reporting" },
-      { metric: "100%", label: "Audit Accuracy" },
-      { metric: "2,400+", label: "Active Institutional Investors" },
+      "Softilo engineered a custom Travel Agency Web Application & Client Portal featuring a 24/7 Live File Status Tracker, Free Eligibility Check & Quote Request workflow, and dedicated verticals for Holiday Tours, Hajj & Umrah, Student Visas, and Work Permits.",
+    servicesProvided: [
+      "Holiday Tours & Packages Showcase",
+      "Hajj & Umrah Package Portal",
+      "Student Visa & Study Abroad Flow",
+      "Work Permit & Overseas Jobs Section",
+      "24/7 Live File Status Tracker",
+      "Free Eligibility Check & Quote Request",
     ],
-    tags: ["TypeScript", "React", "Node.js", "PostgreSQL", "Docker"],
-    span: "md:col-span-1 md:row-span-1",
-    liveUrl: "https://example.com/elevate",
+    results: [
+      { metric: "50+", label: "Verified Tour Packages" },
+      { metric: "4,800+", label: "Happy Travelers Guided" },
+      { metric: "100%", label: "Transparent Pricing" },
+      { metric: "24/7", label: "Dedicated Travel Support" },
+    ],
+    tags: [
+      "Next.js",
+      "TypeScript",
+      "Live File Tracker",
+      "Travel ERP Portal",
+      "Visa & Hajj System",
+    ],
+    span: "md:col-span-1",
+    liveUrl: "https://www.daily-fly.com/",
+    featured: true,
   },
   {
-    id: "3",
-    title: "Nova Tech University",
-    slug: "nova-tech-university",
-    category: "Marketing",
-    industry: "Higher Education",
-    client: "Nova Tech Global Academy",
-    year: "2024",
-    image:
-      "https://images.unsplash.com/photo-1523240795612-9a054b0db644?q=80&w=2070&auto=format&fit=crop",
-    shortDesc:
-      "Algorithmic student acquisition campaign and high-converting program enrollment funnels.",
-    challenge:
-      "Declining domestic student enrollment and rising cost-per-acquisition (CPA) on standard Google Ad channels threatened faculty expansion plans.",
-    solution:
-      "We restructured Nova Tech's entire digital advertising ecosystem, launched intent-driven video storytelling ad campaigns across YouTube & Meta, and designed tailored program landing pages.",
-    results: [
-      { metric: "+310%", label: "Qualified Enrollment Leads" },
-      { metric: "-48%", label: "Cost Per Enrolled Student" },
-      { metric: "18,500+", label: "Applications Processed" },
-      { metric: "5.4x", label: "Campaign Return on Ad Spend" },
-    ],
-    tags: ["Performance Marketing", "Meta Ads", "Google Ads", "Analytics", "Copywriting"],
-    span: "md:col-span-1 md:row-span-1",
-    liveUrl: "https://example.com/novatech",
-  },
-  {
-    id: "4",
-    title: "Horizon Escapes",
-    slug: "horizon-escapes",
+    id: "SF-CLIENT-002",
+    title: "Wedding PhotoArt",
+    projectTitle:
+      "Photography & Cinematography Showcase with Transparent BDT Packages",
+    brandTagline: "Capture the Moments • Feni, Bangladesh",
+    slug: "wedding-photoart",
     category: "Software",
-    industry: "Luxury Travel & Concierge",
-    client: "Horizon Travel Collective",
-    year: "2025",
+    categoryLabel: "Web Application & CRM Software",
+    industry: "Photography & Cinematography",
+    client: "Wedding PhotoArt",
+    location:
+      "Grand Haque Tower (5th Floor), Shop No: 4068, Mizan Rd, Feni, Bangladesh 3900",
+    contact: {
+      phone: "+880 1855-585601",
+      email: "weddingphotoart868@gmail.com",
+      hours: "Asia/Dhaka • Outdoor & Indoor Productions",
+    },
+    status: "Delivered & Live",
+    builtBy: "Softilo",
+    year: "2026",
     image:
-      "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=2073&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=2070&auto=format&fit=crop",
     shortDesc:
-      "Dynamic itinerary builder and AI concierge matching travelers with private villas and yachts.",
+      "Built a visual portfolio and booking platform showcasing wedding, holud, reception, birthday, corporate, and product photography/cinematography with itemized BDT packages, custom multi-day combo presets, and direct WhatsApp booking.",
     challenge:
-      "Creating bespoke travel itineraries required travel specialists to spend 6+ hours per client manually emailing villa managers, yacht charters, and private chefs.",
+      "Clients booking wedding, holud, reception, and corporate productions needed complete clarity on itemized BDT package pricing, multi-camera cinematography deliverables, and multi-day combo presets before reserving dates.",
     solution:
-      "We engineered a smart itinerary generation engine with instant pricing calculations, automated vendor availability checks, and integrated e-signature booking flows.",
-    results: [
-      { metric: "80%", label: "Faster Itinerary Generation" },
-      { metric: "$3.2M", label: "First Quarter Bookings" },
-      { metric: "+65%", label: "Client Re-booking Rate" },
-      { metric: "15 min", label: "Average Booking Cycle" },
+      "Softilo built a high-speed visual showcase and interactive package booking platform with itemized BDT pricing tiers, custom multi-day combo presets, and instant WhatsApp & Messenger booking integration.",
+    servicesProvided: [
+      "Wedding & Reception Photography Showcase",
+      "Multi-Camera Cinematography & Highlight Reels",
+      "Holud & Mehendi Coverage",
+      "Corporate Summit & Product Photography",
+      "Transparent BDT Package Pricing & Combo Presets",
+      "Direct WhatsApp & Messenger Booking Flow",
     ],
-    tags: ["Next.js", "AI Pipelines", "Tailwind CSS", "Prisma", "PostgreSQL"],
-    span: "md:col-span-2 md:row-span-1",
-    liveUrl: "https://example.com/horizon",
-  },
-  {
-    id: "5",
-    title: "PulseFin Pay",
-    slug: "pulsefin-pay",
-    category: "Software",
-    industry: "Fintech & Web3 Payments",
-    client: "PulseFin Global Ltd.",
-    year: "2025",
-    image:
-      "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=2070&auto=format&fit=crop",
-    shortDesc:
-      "High-throughput cross-border settlement gateway with institutional security & instant reconciliation.",
-    challenge:
-      "Cross-border B2B suppliers suffered from 3-5 business day wire delays, exorbitant foreign exchange fees, and high rates of manual reconciliation errors.",
-    solution:
-      "We engineered a modern financial settlement dashboard with real-time liquidity routing, sub-second transaction tracking, and automated multi-currency reconciliation.",
     results: [
-      { metric: "$85M+", label: "Monthly Volume Processed" },
-      { metric: "<3.2s", label: "Settlement Finality" },
-      { metric: "99.999%", label: "System Availability" },
-      { metric: "-60%", label: "Transaction Fees Saved" },
+      { metric: "2015", label: "Operating Since" },
+      { metric: "1,500+", label: "Events Covered" },
+      { metric: "80k+", label: "Photos Delivered" },
+      { metric: "40k+", label: "Clients Served" },
     ],
-    tags: ["React", "TypeScript", "Node.js", "Redis", "Kafka", "PostgreSQL"],
-    span: "md:col-span-1 md:row-span-1",
-    liveUrl: "https://example.com/pulsefin",
-  },
-  {
-    id: "6",
-    title: "Apex Cloud Studio",
-    slug: "apex-cloud-studio",
-    category: "UI/UX",
-    industry: "Developer Tools & Cloud Infrastructure",
-    client: "Apex Systems Inc.",
-    year: "2024",
-    image:
-      "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?q=80&w=2068&auto=format&fit=crop",
-    shortDesc:
-      "A dark-mode-first developer dashboard for orchestrating Kubernetes clusters and serverless fleets.",
-    challenge:
-      "Developers struggled with cognitive overload due to cluttered cloud infrastructure consoles with convoluted navigation and unhelpful error states.",
-    solution:
-      "Softilo redesigned the entire cloud console from scratch: modular node graphs, contextual keyboard shortcuts, instant terminal drawer overlays, and high-contrast telemetry charts.",
-    results: [
-      { metric: "+190%", label: "Developer Activation Rate" },
-      { metric: "-55%", label: "Cluster Misconfigurations" },
-      { metric: "4.9/5", label: "Dev Community NPS" },
-      { metric: "45k+", label: "Active Weekly Engineers" },
+    tags: [
+      "Next.js",
+      "BDT Package Engine",
+      "Combo Presets",
+      "Visual Portfolio",
+      "WhatsApp Booking Flow",
     ],
-    tags: ["Figma", "Design Systems", "Tailwind CSS", "Data Visualization", "UX Research"],
-    span: "md:col-span-2 md:row-span-1",
-    liveUrl: "https://example.com/apex",
+    span: "md:col-span-1",
+    liveUrl: "https://weddingphotoart.com/",
+    featured: true,
   },
 ];
 

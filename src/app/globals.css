@@ -186,22 +186,27 @@
 /* -------------------------------------------------------------------------- */
 
 html.light .bg-\[\#0b0912\],
+html.light .bg-\[\#09090b\],
 html.light .bg-\[\#0a0a0f\],
 html.light .bg-\[\#0a0d14\],
 html.light .bg-\[\#0a0a0c\] {
   background-color: #f8f7fc !important;
 }
 
-html.light .bg-\[\#0b0912\]\/95 {
+html.light .bg-\[\#0b0912\]\/95,
+html.light .bg-\[\#09090b\]\/90,
+html.light .bg-\[\#09090b\]\/95 {
   background-color: rgba(248, 247, 252, 0.95) !important;
 }
 
 html.light .bg-\[\#0e0c17\],
+html.light .bg-\[\#0c0c0f\],
 html.light .bg-\[\#0c1018\] {
   background-color: #f1eef9 !important;
 }
 
 html.light .bg-\[\#13111c\],
+html.light .bg-\[\#121215\],
 html.light .bg-\[\#111118\],
 html.light .bg-\[\#111726\] {
   background-color: #ffffff !important;
@@ -209,12 +214,15 @@ html.light .bg-\[\#111726\] {
 }
 
 html.light .bg-\[\#13111c\]\/95,
+html.light .bg-\[\#121215\]\/95,
 html.light .bg-\[\#111118\]\/90 {
   background-color: rgba(255, 255, 255, 0.96) !important;
 }
 
 html.light .bg-\[\#191626\],
-html.light .hover\:bg-\[\#191626\]:hover {
+html.light .bg-\[\#16161c\],
+html.light .hover\:bg-\[\#191626\]:hover,
+html.light .hover\:bg-\[\#16161c\]:hover {
   background-color: #f5f0ff !important;
 }
 
@@ -225,6 +233,7 @@ html.light .bg-\[\#182136\] {
 }
 
 html.light .border-\[\#262038\],
+html.light .border-\[\#232329\],
 html.light .border-\[\#1e293b\],
 html.light .border-white\/10,
 html.light .border-white\/5,
@@ -254,12 +263,15 @@ html.light .hover\:bg-\[\#7f0bed\]:hover .text-white {
 
 html.light .text-slate-200,
 html.light .text-slate-300,
+html.light .text-zinc-200,
+html.light .text-zinc-300,
 html.light .text-gray-200,
 html.light .text-gray-300 {
   color: #362f4b !important;
 }
 
 html.light .text-slate-400,
+html.light .text-zinc-400,
 html.light .text-gray-400,
 html.light .text-gray-500 {
   color: #5a5273 !important;

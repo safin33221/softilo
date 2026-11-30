@@ -73,7 +73,7 @@ export function CyberGridBackground() {
       ))}
 
       {/* 4. Ambient Pulsing Data Nodes in Solid Logo Purple */}
-      {DATA_NODES.map((node, index) => (
+      {/* {DATA_NODES.map((node, index) => (
         <div
           key={index}
           style={{ top: node.top, left: node.left }}
@@ -95,7 +95,7 @@ export function CyberGridBackground() {
           />
           <span className="absolute inset-1 rounded-full bg-[#a855f7]" />
         </div>
-      ))}
+      ))} */}
 
       {/* 5. 3D Perspective Grid Floor */}
       <div

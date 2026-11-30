@@ -61,10 +61,7 @@ export function Hero() {
               transition={{ duration: 0.45, delay: 0.08 }}
               className="group relative mb-7 inline-flex flex-wrap items-center gap-2.5 rounded-full border border-[#32294d] bg-[#13111c] px-4 py-1.5 text-xs font-semibold text-slate-200"
             >
-              <span className="flex h-2 w-2 relative">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#a855f7] opacity-75" />
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-[#a855f7]" />
-              </span>
+        
               <span className="tracking-wide text-slate-200">
                 Trusted Software, EdTech &amp; Growth Partner for 25+ Brands
               </span>

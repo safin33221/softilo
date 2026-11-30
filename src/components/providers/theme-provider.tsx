@@ -19,7 +19,7 @@ const ThemeContext = createContext<ThemeContextValue>({
 const STORAGE_KEY = "softilo_theme";
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [theme, setThemeState] = useState<Theme>("dark");
+  const [theme, setThemeState] = useState<Theme>("light");
 
   useEffect(() => {
     const root = document.documentElement;

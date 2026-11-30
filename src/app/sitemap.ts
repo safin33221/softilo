@@ -1,10 +1,11 @@
 import type { MetadataRoute } from "next";
-import { getAllServices } from "@/data/data";
+import { getAllProjects, getAllServices } from "@/data/data";
 
-const SITE_URL ="https://softilo.io";
+const SITE_URL = "https://softilo.io";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const services = getAllServices();
+  const projects = getAllProjects();
   const lastModified = new Date();
 
   const staticRoutes: MetadataRoute.Sitemap = [
@@ -39,6 +40,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
         : 0.9,
   }));
 
-  return [...staticRoutes, ...serviceRoutes];
-}
+  const projectRoutes: MetadataRoute.Sitemap = projects.map((project) => ({
+    url: `${SITE_URL}/portfolio/${project.slug}`,
+    lastModified,
+    changeFrequency: "monthly",
+    priority: 0.85,
+  }));
 
+  return [...staticRoutes, ...serviceRoutes, ...projectRoutes];
+}
